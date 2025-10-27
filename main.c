@@ -1,9 +1,13 @@
+#include "uart_ee627.h"
 
-
-/**
- * main.c
- */
 int main(void)
 {
-	return 0;
+    UART_setup();
+    while (1)
+    {
+        UART_send(0xAA);
+        for (volatile int i = 0; i < 100; i++); // Simple delay
+    }
+
+    return 0;
 }
