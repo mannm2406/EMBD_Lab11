@@ -31,7 +31,7 @@ void UART_setup(){
 }
 
 
-void UART_send(uint8 data){
+void UART_send(uint8_t data){
     while(UART0_FR_R & 0x20) continue; // Wait till the buffer is empty;
     UART0_DR_R = data;
 }
